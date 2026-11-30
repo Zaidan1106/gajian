@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+< lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gajian — Salary Forecast</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
+:root{--ink:#18251f;--muted:#75827b;--green:#1d6b4b;--lime:#c8f169;--paper:#f4f6ef;--white:#fff;--line:#e5eae1;--orange:#ffb36b}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:'DM Sans',sans-serif;min-height:100vh}
+.wrap{max-width:1060px;margin:auto;padding:34px 22px 60px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:42px}.brand{display:flex;align-items:center;gap:11px;font-family:'Space Grotesk';font-weight:700;font-size:22px;letter-spacing:-1px}.logo{width:38px;height:38px;border-radius:13px;background:var(--green);color:var(--lime);display:grid;place-items:center;font-size:21px}.tag{font-size:12px;color:var(--muted);background:#e9eee5;padding:9px 13px;border-radius:30px;font-weight:700}
+.hero{display:flex;justify-content:space-between;gap:30px;align-items:flex-end;margin-bottom:28px}.eyebrow{font-size:11px;letter-spacing:2px;color:var(--green);font-weight:800;text-transform:uppercase;margin-bottom:12px}.hero h1{font:700 clamp(34px,6vw,56px)/1.02 'Space Grotesk';letter-spacing:-2.5px;margin:0;max-width:600px}.hero h1 span{color:var(--green)}.hero p{color:var(--muted);line-height:1.6;max-width:440px;margin:14px 0 0;font-size:14px}.hero-art{font-size:62px;transform:rotate(-9deg);filter:drop-shadow(0 12px 12px #1d6b4b20)}
+.grid{display:grid;grid-template-columns:1fr 1.1fr;gap:18px}.panel{background:var(--white);border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:0 8px 30px #1c3c2410}.panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}.panel h2{font:700 18px 'Space Grotesk';margin:0;letter-spacing:-.5px}.step{font-size:11px;font-weight:800;color:var(--green);background:#edf6e7;padding:7px 10px;border-radius:20px}
+.field-label{display:block;font-size:12px;font-weight:700;color:#4e5b54;margin:0 0 8px}.rates{display:grid;grid-template-columns:1fr 1fr;gap:12px}.rate-box{background:#f7f9f5;border:1px solid var(--line);padding:14px;border-radius:15px}.rate-title{display:flex;align-items:center;gap:7px;font-weight:800;font-size:13px;margin-bottom:11px}.dot{width:8px;height:8px;border-radius:50%;background:var(--green)}.dot.orange{background:#f0a05a}
+input,select{font:600 14px 'DM Sans';color:var(--ink);outline:none}input[type=number]{width:100%;border:1px solid var(--line);border-radius:10px;background:white;padding:12px 10px;min-width:0}input:focus,select:focus{border-color:var(--green);box-shadow:0 0 0 3px #1d6b4b13}.hint{font-size:11px;color:var(--muted);margin-top:8px}
+.shift-list{display:flex;flex-direction:column;gap:10px}.shift-row{display:grid;grid-template-columns:1fr 125px 34px;gap:9px;align-items:center}.shift-row select{width:100%;border:1px solid var(--line);border-radius:10px;padding:12px;background:#fff}.remove{border:0;background:#f5f6f2;color:#8a958e;border-radius:10px;height:40px;font-size:18px;cursor:pointer}.remove:hover{background:#fee8e3;color:#b84d3e}
+.add{border:1px dashed #b9c8bb;background:#f8faf6;color:var(--green);font-weight:800;border-radius:12px;padding:12px;width:100%;margin-top:12px;cursor:pointer;font-family:inherit}.add:hover{background:#eff7e9}
+.summary{grid-column:1/-1;background:var(--green);color:white;border-radius:22px;padding:22px 25px;display:flex;justify-content:space-between;align-items:center;gap:20px;overflow:hidden;position:relative}.summary:after{content:'✳';position:absolute;font-size:150px;color:#ffffff0b;right:24%;top:-65px}.summary small{color:#c8ddce;font-weight:700;letter-spacing:1px;text-transform:uppercase;font-size:10px}.summary strong{display:block;font:700 28px 'Space Grotesk';margin-top:6px}.summary .mini{font-size:12px;color:#d5e4d9;margin-top:5px}.summary button{position:relative;z-index:1;border:0;background:var(--lime);color:#203326;padding:15px 23px;border-radius:13px;font:800 14px 'DM Sans';cursor:pointer;white-space:nowrap;box-shadow:0 5px 0 #8dbb38}.summary button:hover{transform:translateY(1px);box-shadow:0 4px 0 #8dbb38}
+.footer{text-align:center;color:#99a39c;font-size:11px;margin-top:25px}.footer b{color:var(--green)}
+.overlay{position:fixed;inset:0;background:#101b16b8;backdrop-filter:blur(7px);display:none;align-items:center;justify-content:center;padding:18px;z-index:5}.overlay.show{display:flex}.modal{background:#fff;border-radius:26px;padding:30px;max-width:440px;width:100%;text-align:center;position:relative;overflow:hidden;animation:pop .35s cubic-bezier(.2,.9,.3,1.2)}@keyframes pop{from{opacity:0;transform:translateY(18px) scale(.94)}to{opacity:1;transform:none}}.modal:before{content:'';position:absolute;width:250px;height:250px;border-radius:50%;background:#eff8e5;top:-145px;left:calc(50% - 125px)}.money-emoji{position:relative;font-size:47px;margin:2px 0 12px}.modal h2{position:relative;font:700 25px 'Space Grotesk';margin:0}.modal p{position:relative;color:var(--muted);font-size:13px;margin:8px 0 20px}.amount{font:700 clamp(30px,8vw,42px) 'Space Grotesk';letter-spacing:-1.5px;color:var(--green);margin:8px 0 20px;overflow-wrap:anywhere}.breakdown{background:#f6f8f3;border-radius:15px;padding:14px 16px;text-align:left;margin-bottom:18px}.line{display:flex;justify-content:space-between;gap:12px;font-size:12px;padding:7px 0;color:#66736b}.line b{color:var(--ink)}.line.total{border-top:1px solid #e1e8dc;margin-top:5px;padding-top:12px;font-size:13px;font-weight:800}.close{width:100%;border:0;background:var(--green);color:#fff;padding:14px;border-radius:12px;font:800 14px 'DM Sans';cursor:pointer}.close:hover{background:#15543a}.confetti{position:fixed;top:-20px;font-size:20px;pointer-events:none;z-index:8;animation:fall 2.6s linear forwards}@keyframes fall{to{transform:translateY(110vh) rotate(600deg);opacity:0}}
+@media(max-width:700px){.wrap{padding:22px 15px 40px}.top{margin-bottom:32px}.hero{align-items:center}.hero-art{font-size:45px}.grid{grid-template-columns:1fr}.summary{grid-column:auto;align-items:flex-start;flex-direction:column}.summary button{width:100%}.panel{padding:20px}.shift-row{grid-template-columns:1fr 105px 34px}}
+</style>
+</head>
+<small>
+<div class="wrap">
+  <header class="top"><div class="brand"><div class="logo">₿</div>gajian<span style="color:var(--green)">.</span></div><div class="tag">✦ SIMPLE SALARY FORECAST</div></header>
+  <section class="hero">
+    <div><div class="eyebrow">YOUR MONEY, YOUR PLAN</div><h1>Kerja hari ini,<br><span>hitung cuan nanti.</span></h1><p>Catat shift kerja, masukkan tarif harian, dan lihat perkiraan gaji yang bisa kamu rencanakan. No more kira-kira!</p></div>
+    <div class="hero-art">💸</div>
+  </section>
+  <main class="grid">
+    <section class="panel">
+      <div class="panel-head"><h2>Atur tarif</h2><span class="step">01 / SETUP</span></div>
+      <div class="rates">
+        <div class="rate-box"><div class="rate-title">💼 Tarif hari kerja</div><label class="field-label" for="rateDay">Upah harian (Rp)</label><input id="rateDay" type="number" min="0" step="1000" placeholder="Contoh: 80000" value="80000"></div>
+        <div class="rate-box"><div class="rate-title"><i class="dot"></i> Shift 1 · S1</div><label class="field-label" for="rate1">Upah S1 (Rp)</label><input id="rate1" type="number" min="0" step="1000" placeholder="Contoh: 85000" value="85000"></div>
+        <div class="rate-box"><div class="rate-title"><i class="dot orange"></i> Shift 2 · S2</div><label class="field-label" for="rate2">Upah S2 (Rp)</label><input id="rate2" type="number" min="0" step="1000" placeholder="Contoh: 100000" value="100000"></div>
+      </div>
+      <div class="hint">💡 Isi tarif hari kerja, S1, dan S2 sesuai kebutuhan.</div>
+    </section>
+    <section class="panel">
+      <div class="panel-head"><h2>Catat hari kerja</h2><span class="step">02 / INPUT</span></div>
+      <div class="shift-list" style="gap:14px">
+        <div class="rate-box"><label class="field-label" for="days">Jumlah hari kerja</label><input id="days" type="number" min="0" step="1" placeholder="0" value="0"></div>
+        <div class="rate-box"><label class="field-label" for="count1">Jumlah Shift 1</label><input id="count1" type="number" min="0" step="1" placeholder="0" value="0"></div>
+        <div class="rate-box"><label class="field-label" for="count2">Jumlah Shift 2</label><input id="count2" type="number" min="0" step="1" placeholder="0" value="0"></div>
+      </div>
+      <div class="hint">Jumlah hari kerja sebaiknya sama dengan total S1 + S2.</div>
+    </section>
+    <section class="summary">
+      <div><small>Perkiraan sementara</small><strong id="liveTotal">Rp0</strong><div class="mini" id="liveDays">0 hari kerja · belum termasuk potongan</div></div>
+      <button id="forecast">Lihat perkiraan gaji ✨</button>
+    </section>
+  </main>
+  <div class="footer">
+    Dibuat oleh <a href="https://www.instagram.com/idun1106" target="_blank" rel="noopener noreferrer" style="color:#1d6b4b;text-decoration:underline; font-weight:bold;">Zaidan1106</a> ☕ sedikit harapan <b>gajian datang lebih cepat.</b>
+  </div>
+</div>
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal"><div class="money-emoji">🤑💰</div><h2 id="modalTitle">Jeng jeng jeng!</h2><p>Ini dia hasil kerja kerasmu sejauh ini.</p><div class="amount" id="finalAmount">Rp0</div>
+    <div class="breakdown" id="breakdown"></div>
+    <button class="close" id="copyAmount">📋 Salin nominal gaji</button><button class="close" id="close" style="margin-top:10px;background:#eef5e8;color:#1d6b4b">Siap atur pengeluaran! 🚀</button>
+  </div>
+</div>
+<script>
+const rateDay=document.getElementById('rateDay'),rate1=document.getElementById('rate1'),rate2=document.getElementById('rate2');
+const days=document.getElementById('days'),count1=document.getElementById('count1'),count2=document.getElementById('count2');
+const rupiah=n=>new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(n);
+function getData(){const dayRate=Math.max(0,Number(rateDay.value)||0),a=Math.max(0,Number(rate1.value)||0),b=Math.max(0,Number(rate2.value)||0),d=Math.max(0,parseInt(days.value)||0),c1=Math.max(0,parseInt(count1.value)||0),c2=Math.max(0,parseInt(count2.value)||0);return {dayRate,a,b,d,c1,c2,total:d*dayRate+c1*a+c2*b};}
+function update(){const x=getData();document.getElementById('liveTotal').textContent=rupiah(x.total);document.getElementById('liveDays').textContent=`${x.d} hari kerja · ${x.c1} hari S1 · ${x.c2} hari S2`;}
+[rateDay,rate1,rate2,days,count1,count2].forEach(el=>el.addEventListener('input',update));
+function playCash(){try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const ctx=new C();[880,1175,1568].forEach((f,i)=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,ctx.currentTime+i*.09);g.gain.exponentialRampToValueAtTime(.13,ctx.currentTime+i*.09+.025);g.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+i*.09+.22);o.connect(g);g.connect(ctx.destination);o.start(ctx.currentTime+i*.09);o.stop(ctx.currentTime+i*.09+.24)});setTimeout(()=>ctx.close(),1000)}catch(e){}}
+function celebrate(){const icons=['💸','💵','🪙','✨','💰'];for(let i=0;i<24;i++){const el=document.createElement('div');el.className='confetti';el.textContent=icons[Math.floor(Math.random()*icons.length)];el.style.left=Math.random()*100+'vw';el.style.animationDelay=Math.random()*.8+'s';el.style.fontSize=(16+Math.random()*18)+'px';document.body.append(el);setTimeout(()=>el.remove(),3600)}}
+document.getElementById('forecast').addEventListener('click',()=>{const x=getData();document.getElementById('finalAmount').textContent=rupiah(x.total);document.getElementById('breakdown').innerHTML=`<div class="line"><span>Hari kerja · ${x.d} × ${rupiah(x.dayRate)}</span><b>${rupiah(x.d*x.dayRate)}</b></div><div class="line"><span>Shift 1 · ${x.c1} × ${rupiah(x.a)}</span><b>${rupiah(x.c1*x.a)}</b></div><div class="line"><span>Shift 2 · ${x.c2} × ${rupiah(x.b)}</span><b>${rupiah(x.c2*x.b)}</b></div><div class="line total"><span>Total perkiraan</span><b>${rupiah(x.total)}</b></div><div class="line"><span style="font-size:11px">*Estimasi kotor, belum termasuk potongan/lembur.</span></div>`;document.getElementById('overlay').classList.add('show');playCash();celebrate();});
+function closeModal(){document.getElementById('overlay').classList.remove('show')}
+document.getElementById('close').addEventListener('click',closeModal);document.getElementById('overlay').addEventListener('click',e=>{if(e.target.id==='overlay')closeModal()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+document.getElementById('copyAmount').addEventListener('click',async()=>{const amount=document.getElementById('finalAmount').textContent;try{await navigator.clipboard.writeText(amount);const btn=document.getElementById('copyAmount');btn.textContent='✅ Berhasil disalin!';setTimeout(()=>btn.textContent='📋 Salin nominal gaji',1800);}catch(e){const ta=document.createElement('textarea');ta.value=amount;document.body.append(ta);ta.select();document.execCommand('copy');ta.remove();document.getElementById('copyAmount').textContent='✅ Berhasil disalin!';setTimeout(()=>document.getElementById('copyAmount').textContent='📋 Salin nominal gaji',1800);}});
+update();
+</script>
+</body></html>
